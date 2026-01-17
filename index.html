@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streamer Simulator 3D</title>
+    <link rel="icon" type="image/png" href="/public/favicon.png">
+    <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        <div id="sleep-overlay" class="hidden"></div>
+
+        <!-- HUD -->
+        <div id="hud">
+            <div class="hud-item" id="money-display">
+                <span class="icon">💰</span>
+                <span class="value" id="money">0</span>
+                <span class="label">TL</span>
+            </div>
+            <div class="hud-item" id="followers-display">
+                <span class="icon">👥</span>
+                <span class="value" id="followers">0</span>
+                <span class="label">Takipçi</span>
+            </div>
+            <div class="hud-item" id="energy-display">
+                <span class="icon">⚡</span>
+                <div class="energy-bar">
+                    <div class="energy-fill" id="energy-fill"></div>
+                </div>
+            </div>
+            <div class="hud-item" id="pc-health-display">
+                <span class="icon">🖥️</span>
+                <div class="energy-bar">
+                    <div class="energy-fill" id="pc-health-fill"
+                        style="background: linear-gradient(90deg, #10b981, #06b6d4)"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interaction Prompt -->
+        <div id="interaction-prompt" class="hidden">
+            <span class="key">E</span>
+            <span class="action" id="interaction-text">Etkileşim</span>
+        </div>
+
+        <!-- Stream UI -->
+        <div id="stream-ui" class="hidden">
+            <div class="stream-header">
+                <div class="live-badge">🔴 CANLI</div>
+                <div class="stream-title" id="stream-title">Yayın Başlıyor...</div>
+            </div>
+            <div class="stream-stats">
+                <div class="stat">
+                    <span class="icon">👁️</span>
+                    <span id="viewer-count">0</span>
+                </div>
+                <div class="stat">
+                    <span class="icon">💬</span>
+                    <span id="chat-count">0</span>
+                </div>
+                <div class="stat">
+                    <span class="icon">💎</span>
+                    <span id="donation-total">0 TL</span>
+                </div>
+            </div>
+            <div class="stream-chat" id="stream-chat">
+                <!-- Chat messages will appear here -->
+            </div>
+            <div class="stream-controls">
+                <button id="end-stream-btn" class="btn-danger">Yayını Bitir</button>
+            </div>
+            <div class="stream-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="stream-progress-fill"></div>
+                </div>
+                <span id="stream-time">00:00</span>
+            </div>
+        </div>
+
+
+
+        <!-- Notification -->
+        <div id="notification" class="hidden">
+            <span id="notification-text"></span>
+        </div>
+
+        <!-- Tutorial Overlay -->
+        <div id="tutorial-overlay" class="hidden">
+            <div class="tutorial-box">
+                <div class="tutorial-icon" id="tutorial-icon">🎮</div>
+                <p id="tutorial-text">Rehber yükleniyor...</p>
+                <button id="tutorial-next-btn" class="btn-primary">Devam ➡️</button>
+                <span class="tutorial-hint">Tıkla veya Enter'a bas</span>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <div class="start-content">
+                <h1>🎮 STREAMER SIM</h1>
+                <p>Sıfırdan başla, efsane yayıncı ol!</p>
+                <button id="start-btn" class="btn-primary">OYNA</button>
+                <button id="settings-btn" class="btn-secondary">⚙️ Ayarlar</button>
+                <div class="controls-info">
+                    <p><strong>WASD</strong> - Hareket</p>
+                    <p><strong>MOUSE</strong> - Kamera</p>
+                    <p><strong>E</strong> - Etkileşim</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>⚙️ Ayarlar</h2>
+                <div class="settings-option">
+                    <p>Kaydedilmiş oyun verilerini silmek ister misin?</p>
+                    <button id="delete-save-btn" class="btn-danger">🗑️ Save Dosyasını Sil</button>
+                </div>
+                <button id="close-settings-btn" class="btn-secondary">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,670 @@
+/* ============================================
+   STREAMER SIMULATOR 3D - MAIN STYLES
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #8b5cf6;
+    --primary-dark: #7c3aed;
+    --secondary: #06b6d4;
+    --accent: #f43f5e;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --dark-1: #0f0f1a;
+    --dark-2: #1a1a2e;
+    --dark-3: #25253a;
+    --light-1: #ffffff;
+    --light-2: #e2e8f0;
+    --light-3: #94a3b8;
+    --glow-purple: 0 0 20px rgba(139, 92, 246, 0.5);
+    --glow-cyan: 0 0 20px rgba(6, 182, 212, 0.5);
+    --glow-pink: 0 0 20px rgba(244, 63, 94, 0.5);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--dark-1);
+    color: var(--light-1);
+    overflow: hidden;
+    user-select: none;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Hide browser cursor when at PC */
+body.at-pc {
+    cursor: none !important;
+}
+
+body.at-pc * {
+    cursor: none !important;
+}
+
+/* ============================================
+   HUD STYLES
+   ============================================ */
+
+#hud {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+}
+
+.hud-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(37, 37, 58, 0.9));
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--glow-purple);
+    min-width: 150px;
+}
+
+.hud-item .icon {
+    font-size: 1.5rem;
+}
+
+.hud-item .value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.hud-item .label {
+    font-size: 0.9rem;
+    color: var(--light-3);
+}
+
+.energy-bar {
+    flex: 1;
+    height: 12px;
+    background: var(--dark-3);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.energy-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--warning), var(--success));
+    border-radius: 6px;
+    transition: width 0.3s ease;
+}
+
+/* ============================================
+   INTERACTION PROMPT
+   ============================================ */
+
+#interaction-prompt {
+    position: fixed;
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(37, 37, 58, 0.95));
+    padding: 16px 28px;
+    border-radius: 16px;
+    border: 2px solid var(--secondary);
+    box-shadow: var(--glow-cyan);
+    animation: pulse 2s infinite;
+    z-index: 100;
+}
+
+#interaction-prompt .key {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--secondary);
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--dark-1);
+}
+
+#interaction-prompt .action {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        transform: translateX(-50%) scale(1.05);
+    }
+}
+
+/* ============================================
+   STREAM UI
+   ============================================ */
+
+#stream-ui {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 350px;
+    background: linear-gradient(135deg, rgba(15, 15, 26, 0.95), rgba(26, 26, 46, 0.95));
+    border-radius: 20px;
+    border: 2px solid var(--accent);
+    box-shadow: var(--glow-pink);
+    overflow: hidden;
+    z-index: 100;
+}
+
+.stream-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, var(--accent), #c026d3);
+}
+
+.live-badge {
+    font-weight: 700;
+    font-size: 0.9rem;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.stream-title {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.stream-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stream-stats .stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.stream-chat {
+    height: 200px;
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chat-message {
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.chat-message .username {
+    color: var(--secondary);
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+.chat-message.toxic {
+    background: rgba(239, 68, 68, 0.1);
+    border-left: 3px solid var(--accent);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chat-message.toxic:hover {
+    background: rgba(239, 68, 68, 0.2);
+    transform: scale(1.02);
+}
+
+.chat-message.donation {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(234, 88, 12, 0.2));
+    border: 1px solid var(--warning);
+}
+
+.chat-message.raid {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(192, 38, 211, 0.2));
+    border: 1px solid var(--primary);
+}
+
+.stream-controls {
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+}
+
+.stream-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--dark-3);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--secondary), var(--primary));
+    border-radius: 4px;
+    transition: width 0.5s linear;
+}
+
+#stream-time {
+    font-weight: 600;
+    color: var(--light-3);
+    min-width: 50px;
+}
+
+
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn-primary {
+    padding: 16px 48px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--glow-purple);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.5);
+}
+
+.btn-danger {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--accent), #be123c);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    transform: scale(1.05);
+}
+
+.btn-close {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+/* ============================================
+   NOTIFICATION
+   ============================================ */
+
+#notification {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 16px 32px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(5, 150, 105, 0.9));
+    border-radius: 12px;
+    font-weight: 600;
+    z-index: 300;
+    animation: notifyIn 0.5s ease;
+}
+
+@keyframes notifyIn {
+    from {
+        transform: translateX(-50%) translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   START SCREEN
+   ============================================ */
+
+#start-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(15, 15, 26, 0.85), rgba(26, 26, 46, 0.9)), url('/src/assets/start_bg.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.start-content {
+    text-align: center;
+}
+
+.start-content h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+    text-shadow: 0 0 60px rgba(139, 92, 246, 0.5);
+}
+
+.start-content p {
+    font-size: 1.2rem;
+    color: var(--light-3);
+    margin-bottom: 40px;
+}
+
+.controls-info {
+    margin-top: 40px;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    text-align: left;
+    display: inline-block;
+}
+
+.controls-info p {
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.controls-info p:last-child {
+    margin-bottom: 0;
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+
+.hidden {
+    display: none !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark-3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* Crosshair */
+#crosshair {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 50;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Sleep Overlay */
+#sleep-overlay {
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 1s ease;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#sleep-overlay:not(.hidden) {
+    opacity: 1;
+    pointer-events: all;
+}
+
+#sleep-overlay::after {
+    content: 'Zzz...';
+    color: white;
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+/* ============================================
+   SECONDARY BUTTON
+   ============================================ */
+
+.btn-secondary {
+    padding: 12px 32px;
+    background: transparent;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 12px;
+}
+
+.btn-secondary:hover {
+    background: var(--primary);
+    color: white;
+    box-shadow: var(--glow-purple);
+}
+
+/* ============================================
+   SETTINGS MODAL
+   ============================================ */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, var(--dark-2), var(--dark-3));
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid var(--primary);
+    box-shadow: var(--glow-purple);
+    text-align: center;
+    max-width: 400px;
+}
+
+.modal-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+    color: var(--light-1);
+}
+
+.settings-option {
+    margin-bottom: 24px;
+}
+
+.settings-option p {
+    color: var(--light-3);
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   TUTORIAL OVERLAY
+   ============================================ */
+
+#tutorial-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.tutorial-box {
+    background: linear-gradient(135deg, var(--dark-2), var(--dark-3));
+    padding: 40px 50px;
+    border-radius: 24px;
+    border: 2px solid var(--secondary);
+    box-shadow: var(--glow-cyan), 0 20px 60px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    max-width: 500px;
+    animation: popIn 0.4s ease;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.tutorial-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.tutorial-box p {
+    font-size: 1.2rem;
+    color: var(--light-2);
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+.tutorial-box .btn-primary {
+    padding: 14px 40px;
+    font-size: 1.1rem;
+}
+
+.tutorial-hint {
+    display: block;
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: var(--light-3);
+    opacity: 0.7;
+}
